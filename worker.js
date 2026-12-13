@@ -98,20 +98,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-app
  display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
 h1{font-size:22px;margin:4px 4px 14px;font-weight:650}
 main{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:14px}
-.b{position:relative;overflow:hidden;border:0;border-radius:22px;background:#24262a;color:var(--ink);font:700 34px/1.1 inherit;
+.b{position:relative;overflow:hidden;border:0;border-radius:22px;background:#24262a;color:var(--ink);font-family:inherit;font-size:34px;font-weight:700;line-height:1.1;
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:none;cursor:pointer}
-.b small{font:500 15px/1.2 inherit;color:var(--mut)}
+.b small{font-size:16px;font-weight:500;color:var(--mut)}
 .b .f{position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;z-index:0}
 .b span,.b small{position:relative;z-index:1}
 .b.hold .f{transform:scaleX(1);transition:transform .7s linear}
 .b.sent{background:var(--ok);color:#06210f}.b.sent small{color:#06210f}
 .b.err{background:var(--bad)}.b.err small{color:#fff}
 .b:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-#lock{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+#lock{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
 #lock[hidden]{display:none}
-#pin{font:600 28px/1 inherit;letter-spacing:.3em;text-align:center;width:min(280px,100%);padding:14px;border-radius:14px;border:2px solid #3a3d42;background:#1d1f22;color:var(--ink)}
+#pin{font-family:inherit;font-size:28px;font-weight:600;letter-spacing:.3em;text-align:center;width:min(280px,100%);padding:14px;border-radius:14px;border:2px solid #3a3d42;background:#1d1f22;color:var(--ink)}
 #pin:focus{outline:none;border-color:var(--acc)}
-#go{font:700 18px inherit;padding:14px 28px;border:0;border-radius:14px;background:var(--acc);color:#fff;min-width:200px}
+#go{font-family:inherit;font-size:18px;font-weight:700;padding:14px 28px;border:0;border-radius:14px;background:var(--acc);color:#fff;min-width:200px}
 label{color:var(--mut);font-size:15px;display:flex;gap:8px;align-items:center}
 #msg{min-height:1.4em;color:var(--bad);text-align:center}
 footer{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;padding:12px 4px 0}
@@ -168,7 +168,7 @@ document.querySelectorAll(".b").forEach(b=>{
     if(navigator.vibrate)navigator.vibrate(40);
     try{
       const j=await call({target:b.dataset.t});
-      if(j.ok){b.className="b sent";sm.textContent="Comando inviato";$("#st").textContent=b.dataset.t+" alle "+new Date().toLocaleTimeString("it-IT");reset(1800)}
+      if(j.ok){b.className="b sent";sm.textContent="Comando inviato";$("#st").textContent="Ultimo: "+b.querySelector("span").textContent+" alle "+new Date().toLocaleTimeString("it-IT");reset(1800)}
       else if(j.pinBad){b.className="b";busy=false;lock(j.err)}
       else{b.className="b err";sm.textContent=j.err||"Errore";reset(3000)}
     }catch(e){b.className="b err";sm.textContent="Rete non disponibile";reset(3000)}
